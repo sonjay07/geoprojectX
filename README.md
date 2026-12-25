@@ -31,7 +31,7 @@ yours. Built from scratch on PostgreSQL / PostGIS, starting with
 | **Geosearch** | Search for places and addresses |
 | **Cetty** | Live GPS tracking from phones and devices |
 | **API gateway** | Public `/v1` APIs with API keys - build your own apps on them |
-| **Maps app** | Free maps and navigation web app (search, pin, navigate) |
+| **Maps app** | Free maps and navigation - in the browser and as an **Android app** |
 
 ## Download
 
@@ -42,9 +42,38 @@ Get the latest version from **[Releases](https://github.com/sonjay07/geoprojectX
 | `geoprojectX-Setup-<version>.exe` | **Windows** installer (recommended) - sets everything up, including a private database |
 | `geoprojectX-<version>-windows.zip` | Windows without installer - unzip, then run `setup.bat` |
 | `geoprojectX-<version>-linux.tar.gz` | **Linux** - unpack, then `sudo bash install.sh --install-postgres` |
+| `geoprojectX-<version>-maps-android.apk` | **Android** phones - the Maps app ([how to install](#test-the-maps-app-on-android)) |
 | `SHA256SUMS.txt` | Checksums to verify your download |
 
 The installation guide is included in every download.
+
+## Test the Maps app on Android
+
+The `.apk` is the Maps app for Android phones (Android 5.0 or newer). It
+talks to **your** geoprojectX server, so install geoprojectX on a computer
+first.
+
+1. **Find the server address.** On the computer running geoprojectX run
+   `ipconfig` (Windows) or `ip -4 addr` (Linux), e.g. `192.168.1.20`. The
+   address is `http://192.168.1.20:4080`. Check it in the phone's browser:
+   `http://192.168.1.20:4080/gateway/healthz` must show `{"status":"ok"}`
+   (if not, allow port 4080 in the computer's firewall). Phone and computer
+   on the same Wi-Fi.
+2. **Download the APK on the phone** from
+   [Releases](https://github.com/sonjay07/geoprojectX/releases) and open it.
+3. **Allow installing unknown apps** when Android asks (Settings > *Allow
+   from this source*), then **Install**. Play Protect may warn about an
+   unknown app - it is a beta outside the Play Store: *More details* >
+   *Install anyway*.
+4. **Open Maps.** On the sign-in screen tap **Server: ... Change**, enter
+   `http://192.168.1.20:4080` and **Save** - the app checks the server
+   answers.
+5. **Request a free account** in the app. The administrator approves it in
+   the console (*System > Users & Permissions > Requests > Approve*) - then
+   sign in and allow location.
+
+Full guide with a test list and fixes for common problems:
+`docs/ANDROID.md` in the download.
 
 ## Licence
 
@@ -58,8 +87,6 @@ software under its own licences, listed in
 
 geoprojectX stays free thanks to sponsors. If it is useful to you,
 please [become a sponsor](https://github.com/sponsors/sonjay07).
-Organisations that need guarantees, custom setup or data migration can ask
-for paid support on the [website](https://sonjay07.github.io/geoprojectX/).
 
 ---
 
